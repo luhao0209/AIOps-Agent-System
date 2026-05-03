@@ -1,0 +1,73 @@
+groups:
+  - name: host_monitoring
+    rules:
+      # 1. CPU使用率过高（>80%）
+      - alert: HighCPUUsage
+        expr: system_cpu_usage_percent > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host High CPU usage detected"
+          description: "CPU usage is above 80% (current value: {{ $value }})"
+
+      # 2. 内存使用率过高（>85%）
+      - alert: HighMemoryUsage
+        expr: system_memory_usage_percent > 75
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host High Memory usage"
+          description: "Memory usage above 75% (current: {{ $value }}%)"
+
+      # 3. 磁盘使用率过高（>90%）
+      - alert: HighDiskUsage
+        expr: system_disk_usage_percent > 75
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk space almost full"
+          description: "Disk usage above 75% (current: {{ $value }}%)"
+
+      # 4. 磁盘Inode耗尽（高危，会导致无法写入文件）
+      - alert: DiskInodeHigh
+        expr: system_disk_inode_used_percent > 75
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk Inode nearly full"
+          description: "Inode usage above 75% (current: {{ $value }}%)"
+
+      # 5. 系统负载过高（1分钟负载 > CPU核心数）
+      - alert: HighSystemLoad
+        expr: system_load_1m > scalar(count(node_cpu_usage{mode="idle"}))
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "System load is too high"
+          description: "1min system load exceeds CPU cores"
+
+      # 6. 自定义采集器下线（你的exporter挂了）
+      - alert: ExporterDown
+        expr: up{job="custom-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Custom Exporter is down"
+          description: "The monitoring collector has stopped running"
+
+      # 7. 测试告警（永远触发）
+      - alert: Watchdog
+        expr: vector(1) > 0
+        for: 0m
+        labels:
+          severity: none
+        annotations:
+          summary: "Alertmanager 工作测试"
+          description: "告警链路正常"
+

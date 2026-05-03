@@ -1,0 +1,14 @@
+# 忽略 Python 缓存和虚拟环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.env
+
+# 忽略监控产生的数据和日志
+modern-monitoring/prometheus/data/
+modern-monitoring/grafana/data/
+*.log
+
+# 忽略系统文件
+.DS_Store

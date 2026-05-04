@@ -10,7 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from my_tools import run_local_shell, query_prometheus, kill_process_by_pid
 
 llm = ChatOpenAI(
-    api_key="sk-14e50087111f429aa128ab79dbe68da6",  # ！！！务必填入你的 API Key！！！
+    api_key=XXXXXXXXXXXXXXXXXXXXXXXX  #填入你的 API Key
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1", 
     model="qwen-plus", 
     temperature=0.1

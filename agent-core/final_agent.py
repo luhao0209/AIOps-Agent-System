@@ -77,8 +77,8 @@ async def receive_webhook(request: Request):
         "content": html_report
     })
     
-    # 防止撑爆内存，最多只保留最近的 10 条记录
-    if len(diagnostic_history) > 10:
+    # 防止撑爆内存，最多只保留最近的 20 条记录
+    if len(diagnostic_history) > 20:
         diagnostic_history.pop()
         
     print("✅ 诊断完成，报告已生成至 Web 大屏。")
@@ -87,7 +87,7 @@ async def receive_webhook(request: Request):
 # 🌟 新增核心逻辑 3：打造专属的 Web UI 路由
 @app.get("/ui", response_class=HTMLResponse)
 async def web_dashboard():
-    # 这里写一段自带暗黑主题 CSS 的 HTML
+    # 这里写一段 CSS 的 HTML
     html_template = """
     <!DOCTYPE html>
     <html>
@@ -112,7 +112,7 @@ async def web_dashboard():
     """
     
     if not diagnostic_history:
-        html_template += "<div class='empty'>暂无告警记录，系统运行平稳。制造一次故障来查看诊断报告吧！</div>"
+        html_template += "<div class='empty'>暂无告警记录，系统运行平稳。</div>"
     else:
         for item in diagnostic_history:
             css_class = "firing" if item["type"] == "firing" else "resolved"
